@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pantalonetas - Import Store</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Pantalonetas</h1>
+    <a href="index.html" class="btn">Volver al inicio</a>
+  </header>
+
+  <main>
+    <section class="catalogo">
+      <h2>Nuestras Pantalonetas</h2>
+      <div class="productos">
+
+        <!-- ✅ Nuevos productos con IDs únicos -->
+        <div class="producto">
+          <img src="imagenes/lacoste pantaloneta.webp" alt="Pantaloneta Lacoste Negra">
+          <p>Pantaloneta Lacoste Negra</p>
+          <span>$75.000</span>
+          <button class="add-to-cart" data-id="pantaloneta-002" data-qty="1">Añadir al carrito</button>
+        </div>
+
+        <div class="producto">
+          <img src="imagenes/roja  lacoste.jpg" alt="Pantaloneta Monastery Roja">
+          <p>Pantaloneta Monastery Roja</p>
+          <span>$78.000</span>
+          <button class="add-to-cart" data-id="pantaloneta-003" data-qty="1">Añadir al carrito</button>
+        </div>
+
+        <div class="producto">
+          <img src="imagenes/verde militar.jpg" alt="Pantaloneta Verde Militar">
+          <p>Pantaloneta Verde Militar</p>
+          <span>$80.000</span>
+          <button class="add-to-cart" data-id="pantaloneta-004" data-qty="1">Añadir al carrito</button>
+        </div>
+
+        <div class="producto">
+          <img src="imagenes/import azul.png" alt="Pantaloneta Azul Import">
+          <p>Pantaloneta Azul Import</p>
+          <span>$75.000</span>
+          <button class="add-to-cart" data-id="pantaloneta-005" data-qty="1">Añadir al carrito</button>
+        </div>
+
+        <!-- ✅ Productos originales corregidos con IDs únicos -->
+        <div class="producto">
+          <img src="imagenes/images (1).jfif" alt="Pantaloneta Negra">
+          <p>Pantaloneta Negra</p>
+          <span>$50.000</span>
+          <button class="add-to-cart" data-id="pantaloneta-001" data-qty="1">Añadir al carrito</button>
+        </div>
+
+        <div class="producto">
+          <img src="imagenes/images (2).jfif" alt="Pantaloneta Azul">
+          <p>Pantaloneta Azul</p>
+          <span>$55.000</span>
+          <button class="add-to-cart" data-id="pantaloneta-006" data-qty="1">Añadir al carrito</button>
+        </div>
+
+        <div class="producto">
+          <img src="imagenes/images.jfif" alt="Pantaloneta Deportiva">
+          <p>Pantaloneta Deportiva</p>
+          <span>$60.000</span>
+          <button class="add-to-cart" data-id="pantaloneta-007" data-qty="1">Añadir al carrito</button>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 Import Store - Todos los derechos reservados</p>
+  </footer>
+
+  <!-- Bridge Script para conexión con index -->
+  <script>
+  (function(){
+    function addToCartFromPage(id, qty){
+      qty = Number(qty) || 1;
+      if(typeof window.IS_addToCartById === 'function'){
+        try{
+          IS_addToCartById(id, qty);
+          alert('Producto añadido al carrito');
+        }catch(e){
+          console.error(e);
+          alert('No fue posible añadir el producto al carrito.');
+        }
+      } else {
+        localStorage.setItem('import_store_pending_add', JSON.stringify({ id, qty }));
+        window.location.href = 'index.html?cart=open';
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', function(){
+      document.querySelectorAll('.add-to-cart').forEach(btn=>{
+        btn.addEventListener('click', function(e){
+          e.preventDefault();
+          const id = btn.dataset.id;
+          const qty = btn.dataset.qty || 1;
+          if(!id){ alert('Producto sin identificador (data-id).'); return; }
+          addToCartFromPage(id, qty);
+        });
+      });
+    });
+
+    window.addToCartFromPage = addToCartFromPage;
+  })();
+  </script>
+</body>
+</html>

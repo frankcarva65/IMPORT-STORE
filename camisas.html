@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Camisas - Import Store</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Camisas</h1>
+    <a href="index.html" class="btn">Volver al inicio</a>
+  </header>
+
+  <main>
+    <section class="catalogo">
+      <h2>Nuestras Camisas</h2>
+      <div class="productos">
+
+        <div class="producto">
+          <img src="imagenes/lacoste verde camisa.png" alt="Camisa Lacoste Verde">
+          <p>Camisa Lacoste Verde</p>
+          <span>$85.000</span>
+          <button class="add-to-cart" data-id="camisa-004" data-qty="1">Añadir al carrito</button>
+        </div>
+
+        <div class="producto">
+          <img src="imagenes/hugo boss blanca.png" alt="Camisa Hugo Boss Blanca">
+          <p>Camisa Hugo Boss Blanca</p>
+          <span>$90.000</span>
+          <button class="add-to-cart" data-id="camisa-005" data-qty="1">Añadir al carrito</button>
+        </div>
+
+        <div class="producto">
+          <img src="imagenes/polo a rayas.png" alt="Camisa Polo a Rayas">
+          <p>Camisa Polo a Rayas</p>
+          <span>$80.000</span>
+          <button class="add-to-cart" data-id="camisa-006" data-qty="1">Añadir al carrito</button>
+        </div>
+
+        <div class="producto">
+          <img src="imagenes/negra.png" alt="Camisa Negra Lacoste">
+          <p>Camisa Negra Lacoste</p>
+          <span>$85.000</span>
+          <button class="add-to-cart" data-id="camisa-007" data-qty="1">Añadir al carrito</button>
+        </div>
+
+        <!-- ✅ Productos nuevos con IDs únicos -->
+        <div class="producto">
+          <img src="imagenes/Captura de pantalla 2025-09-29 154216.png" alt="Camisa Blanca">
+          <p>Camisa Blanca</p>
+          <span>$70.000</span>
+          <button class="add-to-cart" data-id="camisa-008" data-qty="1">Añadir al carrito</button>
+        </div>
+
+        <div class="producto">
+          <img src="imagenes/Captura de pantalla 2025-09-29 154230.png" alt="Camisa LaCoste Estampada">
+          <p>Camisa LaCoste Estampada</p>
+          <span>$75.000</span>
+          <button class="add-to-cart" data-id="camisa-009" data-qty="1">Añadir al carrito</button>
+        </div>
+
+        <div class="producto">
+          <img src="imagenes/Captura de pantalla 2025-09-29 154317.png" alt="Camisa Hugo Boos">
+          <p>Camisa Hugo Boos</p>
+          <span>$80.000</span>
+          <button class="add-to-cart" data-id="camisa-010" data-qty="1">Añadir al carrito</button>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 Import Store - Todos los derechos reservados</p>
+  </footer>
+
+  <!-- 🔗 Sistema para redirigir al carrito del index -->
+  <script>
+  (function(){
+    function addToCartFromPage(id, qty){
+      qty = Number(qty) || 1;
+
+      // Si el carrito está activo en esta página
+      if(typeof window.IS_addToCartById === 'function'){
+        try{
+          IS_addToCartById(id, qty);
+          alert('Producto añadido al carrito');
+        }catch(e){
+          console.error(e);
+          alert('No fue posible añadir el producto al carrito.');
+        }
+      } else {
+        // Guarda el producto y redirige al index
+        localStorage.setItem('import_store_pending_add', JSON.stringify({ id, qty }));
+        window.location.href = 'index.html?cart=open';
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', function(){
+      document.querySelectorAll('.add-to-cart').forEach(btn=>{
+        btn.addEventListener('click', function(e){
+          e.preventDefault();
+          const id = btn.dataset.id;
+          const qty = btn.dataset.qty || 1;
+          if(!id){ alert('Producto sin identificador (data-id).'); return; }
+          addToCartFromPage(id, qty);
+        });
+      });
+    });
+  })();
+  </script>
+</body>
+</html>

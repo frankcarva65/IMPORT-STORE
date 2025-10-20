@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jeans - Import Store</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Jeans</h1>
+    <a href="index.html" class="btn">Volver al inicio</a>
+  </header>
+
+  <main>
+    <section class="catalogo">
+      <h2>Nuestros Jeans</h2>
+      <div class="productos">
+
+        <!-- Nuevos productos -->
+        <div class="producto">
+          <img src="imagenes/jean negro.png" alt="Jean Monastery Negro">
+          <p>Jean Monastery Negro</p>
+          <span>$110.000</span>
+          <button class="add-to-cart" data-id="jeans-004" data-qty="1">Añadir al carrito</button>
+        </div>
+
+        <div class="producto">
+          <img src="imagenes/jean azul claro.png" alt="Jean Azul Claro">
+          <p>Jean Azul Claro</p>
+          <span>$105.000</span>
+          <button class="add-to-cart" data-id="jeans-005" data-qty="1">Añadir al carrito</button>
+        </div>
+
+        <div class="producto">
+          <img src="imagenes/gris destruido.png" alt="Jean Destruido Gris">
+          <p>Jean Destruido Gris</p>
+          <span>$115.000</span>
+          <button class="add-to-cart" data-id="jeans-006" data-qty="1">Añadir al carrito</button>
+        </div>
+
+        <div class="producto">
+          <img src="imagenes/blanco jean.png" alt="Jean Blanco">
+          <p>Jean Blanco</p>
+          <span>$108.000</span>
+          <button class="add-to-cart" data-id="jeans-007" data-qty="1">Añadir al carrito</button>
+        </div>
+
+        <!-- Productos anteriores -->
+        <div class="producto">
+          <img src="imagenes/Captura de pantalla 2025-09-29 163742.png" alt="Jean Clásico">
+          <p>Jean Clásico</p>
+          <span>$90.000</span>
+          <button class="add-to-cart" data-id="jeans-001" data-qty="1">Añadir al carrito</button>
+        </div>
+
+        <div class="producto">
+          <img src="imagenes/Captura de pantalla 2025-09-29 163654.png" alt="Jean Azul Oscuro">
+          <p>Jean Azul Oscuro</p>
+          <span>$95.000</span>
+          <button class="add-to-cart" data-id="jeans-002" data-qty="1">Añadir al carrito</button>
+        </div>
+
+        <div class="producto">
+          <img src="imagenes/Captura de pantalla 2025-09-29 163635.png" alt="Jean Roto">
+          <p>Jean Roto</p>
+          <span>$100.000</span>
+          <button class="add-to-cart" data-id="jeans-003" data-qty="1">Añadir al carrito</button>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 Import Store - Todos los derechos reservados</p>
+  </footer>
+
+  <!-- 🔗 Script que guarda el producto en localStorage y redirige al index -->
+  <script>
+  (function(){
+    function addToCartFromPage(id, qty){
+      qty = Number(qty) || 1;
+      if(typeof window.IS_addToCartById === 'function'){
+        try {
+          IS_addToCartById(id, qty);
+          alert('Producto añadido al carrito');
+        } catch(e){
+          console.error(e);
+          alert('No fue posible añadir el producto al carrito.');
+        }
+      } else {
+        localStorage.setItem('import_store_pending_add', JSON.stringify({ id, qty }));
+        window.location.href = 'index.html?cart=open';
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', function(){
+      document.querySelectorAll('.add-to-cart').forEach(btn=>{
+        btn.addEventListener('click', function(e){
+          e.preventDefault();
+          const id = btn.dataset.id;
+          const qty = btn.dataset.qty || 1;
+          if(!id){ alert('Producto sin identificador (data-id).'); return; }
+          addToCartFromPage(id, qty);
+        });
+      });
+    });
+  })();
+  </script>
+</body>
+</html>

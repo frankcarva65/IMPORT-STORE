@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gorras - Import Store</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Gorras</h1>
+    <a href="index.html" class="btn">Volver al inicio</a>
+  </header>
+
+  <main>
+    <section class="catalogo">
+      <h2>Nuestras Gorras</h2>
+      <div class="productos">
+
+        <!-- Nuevos productos -->
+        <div class="producto">
+          <img src="imagenes/QUEST DEMIN.jpg" alt="Gorra Quest Denim">
+          <p>Gorra Quest Denim</p>
+          <span>$65.000</span>
+          <button class="add-to-cart" data-id="gorra-004" data-qty="1">Añadir al carrito</button>
+        </div>
+
+        <div class="producto">
+          <img src="imagenes/lacoste verde.jpg" alt="Gorra Lacoste Negra">
+          <p>Gorra Lacoste Negra</p>
+          <span>$70.000</span>
+          <button class="add-to-cart" data-id="gorra-005" data-qty="1">Añadir al carrito</button>
+        </div>
+
+        <div class="producto">
+          <img src="imagenes/moastery roja.jpg" alt="Gorra Monastery Roja">
+          <p>Gorra Monastery Roja</p>
+          <span>$68.000</span>
+          <button class="add-to-cart" data-id="gorra-006" data-qty="1">Añadir al carrito</button>
+        </div>
+
+        <div class="producto">
+          <img src="imagenes/gris.jpg" alt="Gorra Superdry Gris">
+          <p>Gorra Superdry Gris</p>
+          <span>$72.000</span>
+          <button class="add-to-cart" data-id="gorra-007" data-qty="1">Añadir al carrito</button>
+        </div>
+
+        <!-- Productos anteriores -->
+        <div class="producto">
+          <img src="imagenes/Captura de pantalla 2025-09-29 165231.png" alt="Gorra negra">
+          <p>Gorra Lacoste</p>
+          <span>$60.000</span>
+          <button class="add-to-cart" data-id="gorra-001" data-qty="1">Añadir al carrito</button>
+        </div>
+
+        <div class="producto">
+          <img src="imagenes/Captura de pantalla 2025-09-29 165254.png" alt="Gorra roja">
+          <p>Gorra Monastery</p>
+          <span>$60.000</span>
+          <button class="add-to-cart" data-id="gorra-002" data-qty="1">Añadir al carrito</button>
+        </div>
+
+        <div class="producto">
+          <img src="imagenes/images (3).jfif" alt="Gorra estampada">
+          <p>Gorra Hugo Boos</p>
+          <span>$60.000</span>
+          <button class="add-to-cart" data-id="gorra-003" data-qty="1">Añadir al carrito</button>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 Import Store - Todos los derechos reservados</p>
+  </footer>
+
+  <!-- 🔗 Sistema para redirigir al carrito del index -->
+  <script>
+  (function(){
+    function addToCartFromPage(id, qty){
+      qty = Number(qty) || 1;
+
+      if(typeof window.IS_addToCartById === 'function'){
+        try{
+          IS_addToCartById(id, qty);
+          alert('Producto añadido al carrito');
+        }catch(e){
+          console.error(e);
+          alert('No fue posible añadir el producto al carrito.');
+        }
+      } else {
+        localStorage.setItem('import_store_pending_add', JSON.stringify({ id, qty }));
+        window.location.href = 'index.html?cart=open';
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', function(){
+      document.querySelectorAll('.add-to-cart').forEach(btn=>{
+        btn.addEventListener('click', function(e){
+          e.preventDefault();
+          const id = btn.dataset.id;
+          const qty = btn.dataset.qty || 1;
+          if(!id){ alert('Producto sin identificador (data-id).'); return; }
+          addToCartFromPage(id, qty);
+        });
+      });
+    });
+  })();
+  </script>
+</body>
+</html>

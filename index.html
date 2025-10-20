@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Import Store</title>
+  <link rel="stylesheet" href="style.css">
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <body>
+  <!-- Video de fondo -->
+  <video class="video-background" autoplay muted loop>
+      <source src= "videos/PARTÍCULAS FLOTANDO EN BUCLE PARA FONDOS DE VÍDEOS, INTROS, EDITS FONDO NEGRO ETC. - Stricted (720p, h264).mp4" type="video/mp4">
+      Tu navegador no soporta video HTML5.
+  </video>
+
+  <!-- Contenido de la página -->
+ 
+  <!-- Estilos específicos del carrito (añadidos aquí para no tocar style.css) -->
+  <style>
+    /* Scoped carrito: nombres poco probables de choque */
+    :root{
+      --cart-accent: #0b6b50;
+      --cart-muted: #ffffff;
+      --cart-card: #000000;
+    }
+    .is-cart-btn{position:relative;display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:8px;border:1px solid #ffffff;background:transparent;cursor:pointer;font-weight:700}
+    .is-cart-badge{position:absolute;right:-6px;top:-6px;background:#0e0d0d;color:#f5efef;border-radius:999px;padding:4px 7px;font-size:12px;font-weight:700;display:none;z-index:20}
+
+    /* Drawer / panel lateral */
+    .is-cart-drawer{position:fixed;right:0;top:0;height:100vh;width:420px;max-width:96vw;background:var(--cart-card);box-shadow:-18px 0 40px rgb(51, 51, 51);transform:translateX(110%);transition:transform .28s cubic-bezier(.2,.9,.3,1);z-index:9999;padding:18px;display:flex;flex-direction:column}
+    .is-cart-drawer.open{transform:translateX(0)}
+    .is-cart-items{overflow:auto;flex:1;padding-right:6px;margin-top:8px}
+    .is-cart-item{display:flex;gap:10px;align-items:center;padding:8px;border-radius:8px;border:1px solid #ffffff;margin-bottom:8px}
+    .is-cart-item img{width:64px;height:64px;object-fit:cover;border-radius:6px}
+    .is-cart-footer{border-top:1px solid #ffffff;padding-top:12px;margin-top:12px}
+    .is-qty-controls{display:flex;align-items:center;gap:6px;margin-top:6px}
+    .is-qty-controls button{width:28px;height:28px;border-radius:6px;border:1px solid #ffffff;background:#ffffff;cursor:pointer}
+    .is-btn{background:var(--cart-accent);color:#ffffff;padding:8px 12px;border-radius:8px;border:0;cursor:pointer;font-weight:600}
+    .is-btn.ghost{background:transparent;border:1px solid #fffefe;color:var(--cart-muted)}
+
+    .is-modal{position:fixed;left:0;top:0;width:100vw;height:100vh;display:flex;align-items:center;justify-content:center;background:rgba(0, 0, 0, 0);z-index:10000;display:none}
+    .is-modal.open{display:flex}
+    .is-modal .box{background:#000000;padding:18px;border-radius:12px;width:420px;max-width:94vw}
+
+    .is-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--cart-muted);height:160px}
+  </style>
+</head>
+<body>
+  <header>
+    <img src="imagenes/cccba7b604f8efd3bce4d3fe0cf0b6a7~tplv-tiktokx-cropcenter_1080_1080.jpeg" alt="Import Store Logo" class="logo">
+    <h1>IMPORT STORE</h1>
+
+    <!-- >> AÑADIDO: botón del carrito (NO reemplaza tus elementos, solo se agregó) -->
+    <div style="margin-left:auto;display:flex;align-items:center;gap:12px">
+      <div style="position:relative;">
+        <button id="isOpenCartBtn" class="is-cart-btn" title="Ver carrito" aria-label="Abrir carrito" type="button">
+          <!-- SVG carrito -->
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M3 3h2l.89 2M7 13h10l3-8H6.21" stroke="#0f172a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="10" cy="20" r="1.6" fill="#0f172a"/>
+            <circle cx="18" cy="20" r="1.6" fill="#0f172a"/>
+          </svg>
+          <span style="font-weight:700">Carrito</span>
+        </button>
+        <span id="isCartBadge" class="is-cart-badge">0</span>
+      </div>
+    </div>
+    <!-- << FIN añadido -->
+  </header>
+
+  <main>
+   <div class="video-pequeno-container">
+    <video autoplay muted loop class="video-pequeno">
+        <source src="videos/ssstik.io_1760944782393.mp4" type="video/mp4">
+        Tu navegador no soporta videos.
+    </video>
+</div>
+
+</div>
+
+    <!-- Info -->
+    <section class="info">
+      <p>Somos punto físico</p>
+      <p>📱 3223059707</p>
+      <p>Pago en casa</p>
+      <p>Cúcuta - Barrio Toledo Plata</p>
+  
+    </section>
+
+    <!-- Slogan -->
+    <section class="slogan">
+      <p>Del barrio pa’l mundo, con estilo propio.</p>
+    </section>
+
+    <!-- Categorías más vistas -->
+    <section id="categorias" class="categorias">
+      <h2>Categorías más vistas</h2>
+      <div class="grid-categorias">
+        <a href="gorras.html" class="categoria">
+          <img src="imagenes/Captura de pantalla 2025-09-29 152125.png" alt="Gorras">
+          <h3>Gorras</h3>
+        </a>
+        <a href="Pantalonetas.html" class="categoria">
+          <img src="imagenes/Captura de pantalla 2025-09-29 152751.png" alt="Pantalonetas">
+          <h3>Pantalonetas</h3>
+        </a>
+        <a href="camisas.html" class="categoria">
+          <img src="imagenes/Captura de pantalla 2025-09-29 152146.png" alt="Camisas">
+          <h3>Camisas</h3>
+        </a>
+        <a href="jeans.html" class="categoria">
+          <img src="imagenes/Captura de pantalla 2025-09-29 152209.png" alt="Jeans">
+          <h3>Jeans</h3>
+        </a>
+      </div>
+    <section class="contacto">
+      <h2>Contáctanos</h2>
+      <p>Síguenos en nuestras redes sociales para ver nuestras últimas novedades y productos exclusivos.</p>
+      <div class="redes">
+        <a href="https://www.tiktok.com/@import_store.777?is_from_webapp=1&sender_device=pc" target="_blank" class="icono tiktok" title="Síguenos en TikTok">
+          <img src="imagenes/download.png" alt="TikTok Import Store">
+        </a>
+        <a href="https://www.instagram.com/import_store.777_/" target="_blank" class="icono instagram" title="Síguenos en Instagram">
+          <img src="imagenes/Instagram-Logosu.png" alt="Instagram Import Store">
+        </a>
+      </div>
+    </section>
+
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 Import Store - Todos los derechos reservados</p>
+  </footer>
+
+  <!-- **************************************
+       INICIO: HTML del carrito (añadido al final del body)
+       ************************************** -->
+  <aside id="isCartDrawer" class="is-cart-drawer" aria-hidden="true">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <h3 style="margin:0">Tu carrito</h3>
+      <div>
+        <button id="isCloseCartBtn" class="is-btn ghost">Cerrar</button>
+      </div>
+    </div>
+
+    <div id="isCartItems" class="is-cart-items"></div>
+
+    <div class="is-cart-footer">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <div class="text-muted">Total unidades:</div>
+        <div id="isCartTotalUnits" style="font-weight:700">0</div>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px">
+        <div class="text-muted">Total:</div>
+        <div id="isCartTotal" style="font-weight:700">$ 0</div>
+      </div>
+
+      <div style="display:flex;gap:8px;margin-top:12px">
+        <button id="isStartCheckout" class="is-btn">Pagar (simular)</button>
+        <button id="isExportCartJSON" class="is-btn ghost">Exportar carrito (JSON)</button>
+        <button id="isClearCartBtn" class="is-btn ghost">Vaciar</button>
+      </div>
+
+      <div style="margin-top:12px;font-size:13px;color:var(--cart-muted)">Opciones: guardar pedido, descargar JSON o imprimir factura.</div>
+      <div style="margin-top:8px">
+        <button class="is-btn ghost" id="isViewOrdersBtn">Ver pedidos guardados</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Modal checkout -->
+  <div id="isCheckoutModal" class="is-modal" aria-hidden="true">
+    <div class="box">
+      <h3>Completar compra</h3>
+      <form id="isCheckoutForm">
+        <label>Nombre completo</label>
+        <input id="isBuyerName" required placeholder="Ej: Juan Pérez" style="width:100%;padding:8px;border-radius:8px;border:1px solid #e6e9ef;margin-top:6px">
+        <label style="margin-top:8px">Teléfono / WhatsApp</label>
+        <input id="isBuyerPhone" required placeholder="+57 3xx xxx xxxx" style="width:100%;padding:8px;border-radius:8px;border:1px solid #e6e9ef;margin-top:6px">
+        <label style="margin-top:8px">Dirección (entrega)</label>
+        <input id="isBuyerAddress" placeholder="Calle, barrio, ciudad" style="width:100%;padding:8px;border-radius:8px;border:1px solid #e6e9ef;margin-top:6px">
+        <label style="margin-top:8px">Método de pago</label>
+        <select id="isPaymentMethod" style="width:100%;padding:8px;border-radius:8px;border:1px solid #e6e9ef;margin-top:6px">
+          <option value="efectivo">Efectivo</option>
+          <option value="transferencia">Transferencia / Nequi</option>
+          <option value="contraentrega">Contra entrega</option>
+        </select>
+
+        <div style="display:flex;gap:8px;margin-top:12px">
+          <button class="is-btn" type="submit">Confirmar pedido</button>
+          <button type="button" id="isCancelCheckout" class="is-btn ghost">Cancelar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal pedidos guardados -->
+  <div id="isOrdersModal" class="is-modal" aria-hidden="true">
+    <div class="box" style="max-height:80vh;overflow:auto">
+      <h3>Pedidos guardados</h3>
+      <div id="isOrdersList" style="margin-top:8px"></div>
+      <div style="display:flex;gap:8px;margin-top:12px">
+        <button id="isCloseOrders" class="is-btn ghost">Cerrar</button>
+        <button id="isExportOrdersAll" class="is-btn">Exportar TODO (JSON)</button>
+      </div>
+    </div>
+  </div>
+  <!-- **************************************
+       FIN: HTML del carrito
+       ************************************** -->
+
+  <!-- JavaScript del carrito (autónomo) -->
+  <script>
+    const IS_PRODUCTS = [
+      { id: 'gorra-001', title: 'Gorra Lacoste', price: 60000, img: 'imagenes/Captura de pantalla 2025-09-29 165231.png', stock: 10, category:'Gorras' },
+  { id: 'gorra-002', title: 'Gorra Monastery', price: 60000, img: 'imagenes/Captura de pantalla 2025-09-29 165254.png', stock: 10, category:'Gorras' },
+  { id: 'gorra-003', title: 'Gorra Hugo Boos', price: 60000, img: 'imagenes/images (3).jfif', stock: 10, category:'Gorras' },
+  { id: 'gorra-004', title: 'Gorra Quest Denim', price: 65000, img: 'imagenes/QUEST DEMIN.jpg', stock: 10, category:'Gorras' },
+  { id: 'gorra-005', title: 'Gorra Lacoste Negra', price: 70000, img: 'imagenes/lacoste verde.jpg', stock: 10, category:'Gorras' },
+  { id: 'gorra-006', title: 'Gorra Monastery Roja', price: 68000, img: 'imagenes/moastery roja.jpg', stock: 10, category:'Gorras' },
+  { id: 'gorra-007', title: 'Gorra Superdry Gris', price: 72000, img: 'imagenes/gris.jpg', stock: 10, category:'Gorras' },
+
+  // 🩳 PANTALONETAS
+  { id: 'pantaloneta-001', title: 'Pantaloneta Negra', price: 50000, img: 'imagenes/images (1).jfif', stock: 10, category:'Pantalonetas' },
+  { id: 'pantaloneta-002', title: 'Pantaloneta Lacoste Negra', price: 75000, img: 'imagenes/lacoste pantaloneta.webp', stock: 10, category:'Pantalonetas' },
+  { id: 'pantaloneta-003', title: 'Pantaloneta Monastery Roja', price: 78000, img: 'imagenes/roja  lacoste.jpg', stock: 10, category:'Pantalonetas' },
+  { id: 'pantaloneta-004', title: 'Pantaloneta Verde Militar', price: 80000, img: 'imagenes/verde militar.jpg', stock: 10, category:'Pantalonetas' },
+  { id: 'pantaloneta-005', title: 'Pantaloneta Azul Import', price: 75000, img: 'imagenes/import azul.png', stock: 10, category:'Pantalonetas' },
+  { id: 'pantaloneta-006', title: 'Pantaloneta Azul', price: 55000, img: 'imagenes/images (2).jfif', stock: 10, category:'Pantalonetas' },
+  { id: 'pantaloneta-007', title: 'Pantaloneta Deportiva', price: 60000, img: 'imagenes/images.jfif', stock: 10, category:'Pantalonetas' },
+
+  // 👕 CAMISAS
+  { id: 'camisa-004', title: 'Camisa Lacoste Verde', price: 85000, img: 'imagenes/lacoste verde camisa.png', stock: 10, category:'Camisas' },
+  { id: 'camisa-005', title: 'Camisa Hugo Boss Blanca', price: 90000, img: 'imagenes/hugo boss blanca.png', stock: 10, category:'Camisas' },
+  { id: 'camisa-006', title: 'Camisa Polo a Rayas', price: 80000, img: 'imagenes/polo a rayas.png', stock: 10, category:'Camisas' },
+  { id: 'camisa-007', title: 'Camisa Negra Lacoste', price: 85000, img: 'imagenes/negra.png', stock: 10, category:'Camisas' },
+  { id: 'camisa-008', title: 'Camisa Blanca', price: 70000, img: 'imagenes/Captura de pantalla 2025-09-29 154216.png', stock: 10, category:'Camisas' },
+  { id: 'camisa-009', title: 'Camisa LaCoste Estampada', price: 75000, img: 'imagenes/Captura de pantalla 2025-09-29 154230.png', stock: 10, category:'Camisas' },
+  { id: 'camisa-010', title: 'Camisa Hugo Boos', price: 80000, img: 'imagenes/Captura de pantalla 2025-09-29 154317.png', stock: 10, category:'Camisas' },
+
+  // 👖 JEANS
+  { id: 'jeans-001', title: 'Jean Clásico', price: 90000, img: 'imagenes/Captura de pantalla 2025-09-29 163742.png', stock: 10, category:'Jeans' },
+  { id: 'jeans-002', title: 'Jean Azul Oscuro', price: 95000, img: 'imagenes/Captura de pantalla 2025-09-29 163654.png', stock: 10, category:'Jeans' },
+  { id: 'jeans-003', title: 'Jean Roto', price: 100000, img: 'imagenes/Captura de pantalla 2025-09-29 163635.png', stock: 10, category:'Jeans' },
+  { id: 'jeans-004', title: 'Jean Monastery Negro', price: 110000, img: 'imagenes/jean negro.png', stock: 10, category:'Jeans' },
+  { id: 'jeans-005', title: 'Jean Azul Claro', price: 105000, img: 'imagenes/jean azul claro.png', stock: 10, category:'Jeans' },
+  { id: 'jeans-006', title: 'Jean Destruido Gris', price: 115000, img: 'imagenes/gris destruido.png', stock: 10, category:'Jeans' },
+  { id: 'jeans-007', title: 'Jean Blanco', price: 108000, img: 'imagenes/blanco jean.png', stock: 10, category:'Jeans' },
+   
+];
+
+    // claves storage
+    const IS_CART_KEY = 'import_store_cart_v_index';
+    const IS_ORDERS_KEY = 'import_store_orders_v_index';
+
+    // estado
+    let isCart = loadCart();
+    let isOrders = loadOrders();
+
+    // refs UI
+    const openBtn = document.getElementById('isOpenCartBtn');
+    const closeBtn = document.getElementById('isCloseCartBtn');
+    const cartDrawer = document.getElementById('isCartDrawer');
+    const cartItemsEl = document.getElementById('isCartItems');
+    const badge = document.getElementById('isCartBadge');
+    const totalEl = document.getElementById('isCartTotal');
+    const totalUnitsEl = document.getElementById('isCartTotalUnits');
+    const startCheckoutBtn = document.getElementById('isStartCheckout');
+    const exportCartBtn = document.getElementById('isExportCartJSON');
+    const clearCartBtn = document.getElementById('isClearCartBtn');
+    const viewOrdersBtn = document.getElementById('isViewOrdersBtn');
+
+    const checkoutModal = document.getElementById('isCheckoutModal');
+    const checkoutForm = document.getElementById('isCheckoutForm');
+    const cancelCheckoutBtn = document.getElementById('isCancelCheckout');
+
+    const ordersModal = document.getElementById('isOrdersModal');
+    const ordersList = document.getElementById('isOrdersList');
+    const closeOrdersBtn = document.getElementById('isCloseOrders');
+    const exportOrdersAllBtn = document.getElementById('isExportOrdersAll');
+
+    // storage helpers
+    function saveCart(c){ localStorage.setItem(IS_CART_KEY, JSON.stringify(c)); }
+    function loadCart(){ try{ const raw = localStorage.getItem(IS_CART_KEY); return raw ? JSON.parse(raw) : []; }catch(e){ return []; } }
+    function saveOrders(o){ localStorage.setItem(IS_ORDERS_KEY, JSON.stringify(o)); isOrders = o; }
+    function loadOrders(){ try{ const raw = localStorage.getItem(IS_ORDERS_KEY); return raw ? JSON.parse(raw) : []; }catch(e){ return []; } }
+
+    // util
+    function findProductById(id){ return IS_PRODUCTS.find(p => p.id === id); }
+    function formatCOP(n){ return Number(n).toLocaleString('es-CO'); }
+
+    // cart actions
+    function isAddToCart(product, qty = 1){
+      const existing = isCart.find(i => i.id === product.id);
+      if(existing){
+        if(product.stock && (existing.qty + qty) > product.stock){
+          alert('No hay suficiente stock disponible.');
+          return;
+        }
+        existing.qty += qty;
+      } else {
+        if(product.stock && qty > product.stock){ alert('No hay suficiente stock'); return; }
+        isCart.push({ id: product.id, title: product.title, price: Number(product.price), img: product.img, qty, stock: product.stock });
+      }
+      saveCart(isCart);
+      isRenderCart();
+      isOpenCart(); // feedback
+    }
+
+    function isAddToCartById(id, qty=1){
+      const p = findProductById(id);
+      if(!p) return alert('Producto no encontrado: ' + id);
+      isAddToCart(p, qty);
+    }
+
+    function isRemoveItem(id){
+      isCart = isCart.filter(i => i.id !== id);
+      saveCart(isCart);
+      isRenderCart();
+    }
+
+    function isUpdateQty(id, newQty){
+      newQty = Number(newQty) || 0;
+      const it = isCart.find(i => i.id === id);
+      if(!it) return;
+      if(newQty < 1){
+        if(confirm('¿Eliminar este producto del carrito?')) isRemoveItem(id);
+        return;
+      }
+      if(it.stock && newQty > it.stock){ alert('No hay suficiente stock.'); return; }
+      it.qty = newQty;
+      saveCart(isCart);
+      isRenderCart();
+    }
+
+    function isClearCart(){
+      if(!isCart.length) return;
+      if(!confirm('¿Vaciar todo el carrito?')) return;
+      isCart = [];
+      saveCart(isCart);
+      isRenderCart();
+    }
+
+    // checkout start
+    function isStartCheckout(){
+      if(!isCart.length){ alert('Tu carrito está vacío.'); return; }
+      checkoutModal.classList.add('open');
+      checkoutModal.setAttribute('aria-hidden','false');
+    }
+
+    checkoutForm.addEventListener('submit', function(e){
+      e.preventDefault();
+      const name = document.getElementById('isBuyerName').value.trim();
+      const phone = document.getElementById('isBuyerPhone').value.trim();
+      const addr = document.getElementById('isBuyerAddress').value.trim();
+      const payment = document.getElementById('isPaymentMethod').value;
+      if(!name || !phone){ alert('Completa nombre y teléfono'); return; }
+
+      const totalUnits = isCart.reduce((s,i) => s + i.qty, 0);
+      const totalAmount = isCart.reduce((s,i) => s + (i.qty * i.price), 0);
+      const order = {
+        id: 'ORD-' + Date.now(),
+        date: new Date().toISOString(),
+        buyer: { name, phone, addr, payment },
+        items: JSON.parse(JSON.stringify(isCart)),
+        totalUnits, totalAmount
+      };
+
+      // save order
+      isOrders.unshift(order);
+      saveOrders(isOrders);
+
+      // decrement real stock in products (persistente in-memory; to persist across reloads you'd need to save catalog)
+      order.items.forEach(it => {
+        const prod = findProductById(it.id);
+        if(prod && typeof prod.stock === 'number'){
+          prod.stock = Math.max(0, prod.stock - it.qty);
+        }
+      });
+
+      // clear cart
+      isCart = [];
+      saveCart(isCart);
+      isRenderCart();
+      checkoutModal.classList.remove('open');
+      alert('Pedido registrado con ID: ' + order.id);
+
+      // post actions: offer download/print/mail
+      if(confirm('¿Descargar pedido (JSON)?')){
+        isDownloadJSON(order, 'pedido-' + order.id + '.json');
+      } else {
+        if(confirm('¿Generar factura (abrirá impresión)?')) isPrintOrderInvoice(order);
+        if(confirm('¿Abrir correo con resumen del pedido?')) isCreateMailTo(order);
+      }
+    });
+
+    cancelCheckoutBtn.addEventListener('click', ()=> {
+      checkoutModal.classList.remove('open');
+    });
+
+    // render cart UI
+    function isRenderCart(){
+      // badge
+      const totalUnits = isCart.reduce((s,i) => s + i.qty, 0);
+      if(totalUnits > 0){ badge.style.display = 'inline-block'; badge.textContent = totalUnits; } else badge.style.display = 'none';
+
+      // items
+      cartItemsEl.innerHTML = '';
+      if(isCart.length === 0){
+        cartItemsEl.innerHTML = `<div class="is-empty"><div style="font-size:20px">🛒</div><div style="margin-top:8px">Tu carrito está vacío</div></div>`;
+      } else {
+        isCart.forEach(item => {
+          const node = document.createElement('div');
+          node.className = 'is-cart-item';
+          node.innerHTML = `
+            <img src="${item.img}" alt="${item.title}" onerror="this.style.opacity=.6;this.alt='No disponible'">
+            <div style="flex:1">
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <div style="font-weight:700">${item.title}</div>
+                <div style="font-weight:700">$ ${formatCOP(item.price)}</div>
+              </div>
+              <div class="text-muted" style="font-size:13px;margin-top:6px">Subtotal: $ <span>${formatCOP(item.price * item.qty)}</span></div>
+
+              <div class="is-qty-controls">
+                <button onclick="isDecreaseQty('${item.id}')">−</button>
+                <div style="min-width:36px;text-align:center;font-weight:700">${item.qty}</div>
+                <button onclick="isIncreaseQty('${item.id}')">+</button>
+                <button style="margin-left:8px" class="is-btn ghost" onclick="isRemoveItem('${item.id}')">Eliminar</button>
+              </div>
+            </div>
+          `;
+          cartItemsEl.appendChild(node);
+        });
+      }
+
+      const totalAmount = isCart.reduce((s,i) => s + (i.qty * i.price), 0);
+      totalEl.textContent = `$ ${formatCOP(totalAmount)}`;
+      totalUnitsEl.textContent = totalUnits;
+    }
+
+    function isIncreaseQty(id){ const it = isCart.find(i => i.id===id); if(!it) return; if(it.stock && it.qty+1 > it.stock){ alert('No hay suficiente stock'); return; } isUpdateQty(id, it.qty+1); }
+    function isDecreaseQty(id){ const it = isCart.find(i => i.id===id); if(!it) return; isUpdateQty(id, it.qty-1); }
+
+    // drawer controls
+    function isOpenCart(){ cartDrawer.classList.add('open'); cartDrawer.setAttribute('aria-hidden','false'); }
+    function isCloseCart(){ cartDrawer.classList.remove('open'); cartDrawer.setAttribute('aria-hidden','true'); }
+
+    openBtn.addEventListener('click', ()=> { isRenderCart(); isOpenCart(); });
+    closeBtn.addEventListener('click', ()=> isCloseCart());
+    startCheckoutBtn.addEventListener('click', ()=> isStartCheckout());
+    exportCartBtn.addEventListener('click', ()=> { if(!isCart.length) return alert('Carrito vacío'); isDownloadJSON(isCart, 'carrito_export.json'); });
+    clearCartBtn.addEventListener('click', ()=> isClearCart());
+    viewOrdersBtn.addEventListener('click', ()=> { isRenderOrdersList(); ordersModal.classList.add('open'); ordersModal.setAttribute('aria-hidden','false'); });
+
+    closeOrdersBtn.addEventListener('click', ()=> { ordersModal.classList.remove('open'); ordersModal.setAttribute('aria-hidden','true'); });
+    exportOrdersAllBtn.addEventListener('click', ()=> { const data = loadOrders(); isDownloadJSON(data, 'pedidos_todos.json'); });
+
+    // orders UI
+    function isRenderOrdersList(){
+      const data = loadOrders();
+      if(!data || data.length === 0){ ordersList.innerHTML = '<div style="color:var(--cart-muted)">No hay pedidos guardados.</div>'; return; }
+      ordersList.innerHTML = '';
+      data.forEach(o => {
+        const div = document.createElement('div');
+        div.style.border='1px solid #eef2f7'; div.style.padding='8px'; div.style.marginBottom='8px';
+        div.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div><strong>${o.id}</strong><div style="font-size:13px;color:var(--cart-muted)">${new Date(o.date).toLocaleString()}</div></div>
+            <div style="text-align:right">
+              <div style="font-weight:700">$ ${formatCOP(o.totalAmount)}</div>
+              <div style="font-size:13px;color:var(--cart-muted)">${o.totalUnits} unidades</div>
+            </div>
+          </div>
+          <div style="margin-top:8px;display:flex;gap:8px">
+            <button class="is-btn" onclick='(function(){ isPrintOrderInvoice(${JSON.stringify(o)}); })()'>Imprimir</button>
+            <button class="is-btn ghost" onclick='(function(){ isDownloadJSON(${JSON.stringify(o)}, "pedido-${o.id}.json"); })()'>Descargar JSON</button>
+            <button class="is-btn ghost" onclick='(function(){ isCreateMailTo(${JSON.stringify(o)}); })()'>Correo</button>
+          </div>
+        `;
+        ordersList.appendChild(div);
+      });
+    }
+
+    // export / print / mail helpers
+    function isDownloadJSON(obj, filename='data.json'){
+      const dataStr = JSON.stringify(obj, null, 2);
+      const blob = new Blob([dataStr], {type:'application/json'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = filename; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+    }
+
+    function isPrintOrderInvoice(order){
+      const html = `
+      <html><head><meta charset="utf-8"/><title>Factura - ${order.id}</title>
+      <style>body{font-family:Arial,Helvetica,sans-serif;padding:20px}table{width:100%;border-collapse:collapse}th,td{border:1px solid #ddd;padding:8px;text-align:left}.right{text-align:right}</style>
+      </head><body>
+        <h2>Import Store — Factura</h2>
+        <div>Pedido: <strong>${order.id}</strong></div>
+        <div>Fecha: ${new Date(order.date).toLocaleString()}</div>
+        <div>Cliente: ${order.buyer.name} — ${order.buyer.phone}</div>
+        <table><thead><tr><th>Producto</th><th>Cantidad</th><th>Precio</th><th>Subtotal</th></tr></thead><tbody>
+        ${order.items.map(it => `<tr><td>${it.title}</td><td class="right">${it.qty}</td><td class="right">$ ${formatCOP(it.price)}</td><td class="right">$ ${formatCOP(it.price*it.qty)}</td></tr>`).join('')}
+        </tbody></table>
+        <div style="margin-top:12px;display:flex;justify-content:space-between"><div>Total unidades: ${order.totalUnits}</div><div style="font-weight:700">Total: $ ${formatCOP(order.totalAmount)}</div></div>
+        <div style="margin-top:18px">Dirección: ${order.buyer.addr || 'No especificada'}</div>
+        <div style="margin-top:12px">Método: ${order.buyer.payment}</div>
+      </body></html>
+      `;
+      const w = window.open('', '_blank', 'width=800,height=900'); w.document.write(html); w.document.close(); setTimeout(()=> w.print(), 500);
+    }
+
+    function isCreateMailTo(order){
+      let body = `Pedido: ${order.id}%0AFecha: ${new Date(order.date).toLocaleString()}%0ACliente: ${order.buyer.name} - ${order.buyer.phone}%0A%0AProductos:%0A`;
+      order.items.forEach(it => { body += `- ${it.title} x${it.qty} = $${formatCOP(it.price * it.qty)}%0A`; });
+      body += `%0ATotal unidades: ${order.totalUnits}%0ATotal: $${formatCOP(order.totalAmount)}%0A%0ADirección: ${order.buyer.addr || 'No especificada'}`;
+      const mail = `mailto:?subject=Pedido%20${order.id}&body=${encodeURIComponent(body)}`;
+      window.location.href = mail;
+    }
+
+    // expose some functions globally so you can call them desde otras páginas (por ejemplo gorras.html)
+    window.IS_addToCartById = isAddToCartById; // usar: IS_addToCartById('gorra-001', 2)
+    window.IS_openCart = () => { isRenderCart(); isOpenCart(); };
+
+    // init
+    isCart = loadCart();
+    isOrders = loadOrders();
+    isRenderCart();
+
+    // Expose internal helpers for inline use
+    window.isRemoveItem = isRemoveItem;
+    window.isIncreaseQty = isIncreaseQty;
+    window.isDecreaseQty = isDecreaseQty;
+    window.isDownloadJSON = isDownloadJSON;
+    window.isPrintOrderInvoice = isPrintOrderInvoice;
+    window.isCreateMailTo = isCreateMailTo;
+
+    // event listeners UI
+    openBtn.addEventListener('click', ()=> { isRenderCart(); isOpenCart(); });
+    closeBtn.addEventListener('click', ()=> isCloseCart());
+    startCheckoutBtn.addEventListener('click', ()=> isStartCheckout());
+    exportCartBtn.addEventListener('click', ()=> { if(!isCart.length) return alert('Carrito vacío'); isDownloadJSON(isCart, 'carrito_export.json'); });
+    clearCartBtn.addEventListener('click', ()=> isClearCart());
+    viewOrdersBtn.addEventListener('click', ()=> { isRenderOrdersList(); ordersModal.classList.add('open'); ordersModal.setAttribute('aria-hidden','false'); });
+
+    closeOrdersBtn.addEventListener('click', ()=> { ordersModal.classList.remove('open'); ordersModal.setAttribute('aria-hidden','true'); });
+    exportOrdersAllBtn.addEventListener('click', ()=> { const data = loadOrders(); isDownloadJSON(data, 'pedidos_todos.json'); });
+
+    /* -------------------------------------------------------
+       Procesar pending_add: si venimos desde otra página que guardó
+       una intención (localStorage.import_store_pending_add), lo manejamos.
+       ------------------------------------------------------- */
+    (function(){
+      try{
+        const raw = localStorage.getItem('import_store_pending_add');
+        if(!raw) return;
+        const obj = JSON.parse(raw);
+        if(obj && obj.id){
+          // 1) si existe la función de añadir por id, intentar la vía normal
+          if(typeof window.IS_addToCartById === 'function'){
+            const prod = findProductById(obj.id);
+            if(prod){
+              // id existe en catálogo -> añadir normalmente
+              try{
+                IS_addToCartById(obj.id, obj.qty || 1);
+                if(typeof window.IS_openCart === 'function') setTimeout(()=> IS_openCart(), 200);
+              } catch(e){
+                console.warn('IS_addToCartById falló:', e);
+                // pasar a fallback
+                doFallbackAdd(obj);
+              }
+            } else {
+              // id NO existe en catálogo -> fallback: crear entrada genérica en carrito
+              doFallbackAdd(obj);
+            }
+          } else {
+            // sin función disponible -> fallback
+            doFallbackAdd(obj);
+          }
+        }
+      }catch(err){
+        console.error('Error procesando pending add:', err);
+      } finally {
+        localStorage.removeItem('import_store_pending_add');
+      }
+
+      function doFallbackAdd(obj){
+        try{
+          const productId = obj.id || ('item-' + Date.now());
+          const fallbackTitle = `Producto: ${productId}`;
+          const fallbackPrice = 0;
+          const fallbackImg = 'imagenes/no-image.png'; // si no existe, el <img> mostrará fallback onerror
+          const fallbackItem = { id: productId, title: fallbackTitle, price: fallbackPrice, img: fallbackImg, qty: obj.qty || 1, stock: null };
+
+          // merge into cart (existing -> increase qty)
+          const existing = isCart.find(i => i.id === productId);
+          if(existing){
+            existing.qty += fallbackItem.qty;
+          } else {
+            isCart.push(fallbackItem);
+          }
+          saveCart(isCart);
+          isRenderCart();
+          // abrir carrito para mostrar al usuario
+          if(typeof isOpenCart === 'function') isOpenCart();
+        }catch(e){
+          console.error('Error en fallback add:', e);
+        }
+      }
+    })();
+
+  </script>
+  
+</body>
+</html>
